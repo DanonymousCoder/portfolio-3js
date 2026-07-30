@@ -21,5 +21,117 @@ body::before {
     position: fixed;
     inset: 0;
     pointer-events: none;
-    opacity: .035;
+    opacity: 0.035;
+}
+
+.site-header {
+    position: fixed;
+    inset: 0 0 auto;
+    z-index: 20;
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+    padding: 1.1rem 5vw;
+    border-bottom: 1px solid transparent;
+}
+
+.site-header.scrolled {
+
+}
+
+.logo {
+    font: 600 0.8rem;
+    text-decoration: none;
+    margin-right: auto;
+}
+
+nav {
+    display: flex;
+    gap: 1.5rem;
+}
+
+nav a {
+    font: 0.7rem;
+    text-decoration: none;
+    text-transform: uppercase;
+}
+
+.menu-button {
+    display: none;
+}
+
+.hero {
+    min-height: 100svh;
+    display: grid;
+    align-items: center;
+    overflow: hidden;
+}
+
+#hero-canvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+}
+
+.hero-content {
+    position: relative;
+    z-index: 2;
+    width: min(680px, 90%);
+    pointer-events: none;
+}
+
+.hero-content a {
+    pointer-events: auto;
+}
+
+h1 {
+    margin: .5rem 0 1.25rem;
+    font-size: clamp();
+    line-height: 0.87;
+    letter-spacing: -0.065em;
+}
+
+.hero-copy {
+    max-width: 560px;
+    font-size: 1.05rem;
+}
+
+.hero-actions {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    margin-top: 2rem;
+}
+
+.button {
+    display: inline-block;
+    padding: 0.9rem 1.25rem;
+    text-decoration: none;
+    font: 600 0.75rem;
+    text-transform: uppercase;
+}
+
+.text-link {
+    font: 0.7rem;
+    text-transform: uppercase;
+}
+
+.hud {
+    position: absolute;
+    right: 5vw;
+    bottom: 3rem;
+    display: grid;
+    grid-template-columns: repeat(2, auto);
+    gap: 0.4rem 1.5rem;
+    font: 0.65rem;
+}
+
+.object-panel {
+    position: absolute;
+    z-index: 4;
+    right: 5vw;
+    top: 25%;
+    width: ;
+    padding: 1.25rem;
 }
