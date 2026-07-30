@@ -2,6 +2,23 @@
     box-sizing: border-box;
 }
 
+::root {
+    --bg: #070a0c;
+    --surface: rgba(17, 23, 27, 0.72);
+    --text: #edf3f1;
+    --muted: #91a09d;
+    --accent: #6bf5c2;
+    --accent-2: #ffb86b;
+    --line: rgba(220, 255, 245, 0.13);
+    --mono: 'DM Mono', monospace;
+    --sans: 'Manrope', sans-serif;
+    --max-width: 1200px;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
 body {
     margin: 0;
     background-size: 72px 72px;
