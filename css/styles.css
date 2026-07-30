@@ -1,0 +1,25 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background-size: 72px 72px;
+    line-height: 1.6;
+}
+
+a {
+    color: inherit;
+}
+
+button {
+    font: inherit;
+}
+
+body::before {
+    content: ' ';
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    opacity: .035;
+}
