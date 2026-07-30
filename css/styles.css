@@ -2,7 +2,7 @@
     box-sizing: border-box;
 }
 
-::root {
+:root {
     --bg: #070a0c;
     --surface: rgba(17, 23, 27, 0.72);
     --text: #edf3f1;
@@ -23,6 +23,12 @@ body {
     margin: 0;
     background-size: 72px 72px;
     line-height: 1.6;
+    color: var(--text);
+    background-color: var(--bg);
+    background-image:
+        linear-gradient(var(--line), 1px,  transparent, 1px),
+        linear-gradient(90deg, var(--line), 1px,  transparent, 1px);
+    font-family: var(--sans);
 }
 
 a {
@@ -39,6 +45,34 @@ body::before {
     inset: 0;
     pointer-events: none;
     opacity: 0.035;
+    background-image: url('../assets/textures/technical-grid.png');
+}
+
+:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 4px;
+}
+
+.eyebrow {
+    color: var(--accent);
+    font: 0.75rem var(--mono);
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+}
+
+.reveal {
+    opacity: 0;
+    transform: translateY(28px);
+    transition: 0.8s ease;
+}
+
+.reveal.is-visible {
+    opacity: 1;
+    transform: none;
+}
+
+section {
+    position: relative;
 }
 
 .site-header {
@@ -53,11 +87,13 @@ body::before {
 }
 
 .site-header.scrolled {
-
+    background: rgba(7, 10, 12, .82); 
+    backdrop-filter: blur(18px);
+    border-color: var(--line);
 }
 
 .logo {
-    font: 600 0.8rem;
+    font: 700 0.8rem var(--mono);
     text-decoration: none;
     margin-right: auto;
 }
@@ -71,6 +107,10 @@ nav a {
     font: 0.7rem;
     text-decoration: none;
     text-transform: uppercase;
+}
+
+nav a.active {
+    color: var(--accent);
 }
 
 .menu-button {
@@ -100,18 +140,26 @@ nav a {
 
 .hero-content a {
     pointer-events: auto;
+    text-transform: uppercase;
+}
+
+.hero-content p {
+    text-transform: uppercase;
 }
 
 h1 {
     margin: .5rem 0 1.25rem;
-    font-size: clamp();
+    font-size: clamp(3rem, 8vw, 7.8rem);
     line-height: 0.87;
     letter-spacing: -0.065em;
+    text-transform: uppercase;
 }
 
-.hero-copy {
+.hero-content .hero-copy {
     max-width: 560px;
     font-size: 1.05rem;
+    color: var(--muted);
+    text-transform: none;
 }
 
 .hero-actions {
@@ -125,12 +173,13 @@ h1 {
     display: inline-block;
     padding: 0.9rem 1.25rem;
     text-decoration: none;
-    font: 600 0.75rem;
+    font: 600 0.75rem var(--mono);
     text-transform: uppercase;
+    background: var(--accent);
 }
 
 .text-link {
-    font: 0.7rem;
+    font: 0.7rem var(--mono);
     text-transform: uppercase;
 }
 
@@ -141,7 +190,8 @@ h1 {
     display: grid;
     grid-template-columns: repeat(2, auto);
     gap: 0.4rem 1.5rem;
-    font: 0.65rem;
+    font: 0.65rem var(--mono);
+    color: var(--muted);
 }
 
 .object-panel {
@@ -149,6 +199,31 @@ h1 {
     z-index: 4;
     right: 5vw;
     top: 25%;
-    width: ;
+    width: min(280px, 85vw);
     padding: 1.25rem;
+    border: 1px solid var(--line);
+    background: var(--surface);
+    backdrop-filter: blur(16px);
+}
+
+.contact {
+    max-width: none;
+    border-top: 1px solid var(--line);
+    background: #090e10;
+}
+
+.contact-grid {
+    display: grid;
+    grid-template-columns: 0.7fr fr;
+    gap: 5rem;
+}
+
+.social-links {
+    display: grid;
+    align-content: start;
+    gap: 0.8rem;
+}
+
+.social-links a {
+    font: 1rem var(--mono);
 }
