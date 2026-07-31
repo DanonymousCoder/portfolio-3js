@@ -1,10 +1,18 @@
 import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.js';
 
+
+const heroCanvas = document.getElementById("hero-canvas")
+
+if (heroCanvas) {
+    createHeroScene(heroCanvas)
+}
+
+
 export function createHeroScene(canvas) {
     const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)').matches
     const renderer = new THREE.WebGLRenderer({canvas, antialias: true, alpha: true});
-    render.setPixelRatio(Math.min(devicePixelRatio, 2));
-    render.outputColorSpace = THREE.SRGBColorSpace
+    renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+    renderer.outputColorSpace = THREE.SRGBColorSpace
 
     const scene = new THREE.Scene();
     const camera = new THREE.PerspectiveCamera(45, 1, 0.1, 100)
@@ -20,7 +28,7 @@ export function createHeroScene(canvas) {
     scene.add(rimLight)
 
     const texture = new THREE.TextureLoader().load('/assets/textures/technical-grid.png')
-    texture.colorSpace = THREESRGBColorSpace
+    texture.colorSpace = THREE.SRGBColorSpace
     texture.wrapS = texture.wrapT = THREE.RepeatWrapping
     texture.repeat.set(2, 2)
 
@@ -37,7 +45,7 @@ export function createHeroScene(canvas) {
     core.userData.interactive = true
     group.add(core)
 
-    const ring = new THREE.mesh(
+    const ring = new THREE.Mesh(
         new THREE.TorusGeometry(2.05, 0.045, 12, 120),
         new THREE.MeshStandardMaterial({color: 0xffb86b, metalness: 0.7, roughness: 0.3})
     )
@@ -75,27 +83,28 @@ export function createHeroScene(canvas) {
     )
     scene.add(particles)
 
-    const pointer = new THREE.Vector2(4, 4)
+    const pointer = new THREE.Vector2(0, 0)
     const raycaster = new THREE.Raycaster()
     let hovered = false
     let scrollProgress = 0
 
     function onPointerMove(event) {
-        pointer.x = ((event.clientX / innerWidth) * 2) -1
-        pointer.y = ((event.clientY / innerWidth) * 2) + 1
+        pointer.x = (event.clientX / window.innerWidth) * 2 - 1
+        pointer.y = (event.clientY / window.innerWidth) * 2 + 1
     }
 
     function onScroll() {
-        scrollProgress = Math.min((scrollY / innerHeight, 2))
+        scrollProgress = Math.min((window.scrollY / window.innerHeight, 2))
     }
     function onClick() {
         if (hovered) {
             document.dispatchEvent(new CustomEvent('core-selected'))
         }
-        addEventListener('pointermove', onPointerMove)
-        addEventListener('scroll', onScroll, { passive: true })
-        canvas.addEventListener('click', onClick)
+    
     }
+    window.addEventListener('pointermove', onPointerMove)
+    window.addEventListener('scroll', onScroll, { passive: true })
+    canvas.addEventListener('click', onClick)
 
     function resize() {
         const {clientHeight, clientWidth} = canvas
@@ -156,4 +165,31 @@ export function createHeroScene(canvas) {
         texture.dispose()
         renderer.dispose()
     }
+}
+
+function initializeRevealOnScroll() {
+    const reveals = document.querySelectorAll('.reveal')
+
+    if (!(reveals.length)) {
+        return
+    }
+
+    const observer = new IntersectionObserver((entries, obs) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add('is-visible')
+                obs.unobserve(entry.target)
+            }
+        })
+    }, {
+        threshold: 0.18
+    })
+
+    reveals.forEach(el => observer.observe(el))
+}
+
+if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initializeRevealOnScroll)
+} else {
+    initializeRevealOnScroll()
 }
