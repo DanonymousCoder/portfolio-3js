@@ -271,3 +271,16 @@ h2 {
     font-size: 1rem;
     color: #000000;
 }
+
+
+@media (max-width: 800px) {
+    .contact-grid,
+    .content-section {
+        flex-direction: column;
+        gap: 3em;
+    }
+
+    .mail  {
+        font-size: 1.5rem;
+    }
+}
